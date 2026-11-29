@@ -1,4 +1,5 @@
 public class RankedInfo {
+    //This class houses the variables needed to store the API's response on a player's ranked status
     String queueType;
     String tier;
     String rank;
