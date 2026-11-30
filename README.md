@@ -13,8 +13,7 @@ The program then prints out a message to the user about a player's champion mast
 
 Tech stack:
 Programming language Java 27
-Java Library Google Gson: a java library provided by Google that's used to 
-convert Json data into useable variables.
+Java Library Google Gson: a java library provided by Google that's used to convert Json data into useable variables.
 Java Library HTTP: used to send and receive info from the Riot API.
 Build tool Apache Maven: a build tool used to add Google Gson, as Gson is not part of the standard java library.
 Riot API: the Riot Games API that the program receives all of its information from.
