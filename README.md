@@ -10,6 +10,7 @@ First, the program finds player ranked info. Because Riot API responds with mult
 Important info: champion refers to the playable characters that a player can select when loading into a new game. Different champions are played with and against differently.
 The program then finds player champion mastery info, which is how the user can determine what their opponents favorite champion is. Riot API responds with multiple sets of info, but a player's highest played champion is always first, so the program doesn't have to sift through an array here. However, the Riot API does not respond with a readable champion name, and instead responds with a champion id. Riot does provide a data set called Data Dragon that can be used to grab current info about the game. The program does another request to Data Dragon to receive info needed to convert the champion id to a readable champion name. The program then sifts through every champion in the game and finds the champion that fits the id description, then produces a readable name.
 The program then prints out a message to the user about a player's champion mastery info.
+![LeagueAPI System Flowchart](docs/Updated_LeagueAPI_Flowchart.png)
 
 Tech stack:
 - Programming language Java 27
