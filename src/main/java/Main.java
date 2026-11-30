@@ -47,6 +47,8 @@ public class Main {
                 .GET()
                 .build();
         HttpResponse<String> champIdResponse;
+        HttpRequest matchIdRequest;
+        HttpResponse<String> matchIdResponse;
 
         try {
             //Receive basic info on player account, including the puuid needed to use the next API requests
@@ -124,6 +126,55 @@ public class Main {
             }
             System.out.println(name + "'s favorite champion is " + championName + ", with Mastery Level "
                     + champInfoArray[0].championLevel + " and " + champInfoArray[0].championPoints + " mastery points.");
+
+            //Match history section. First, the 5 matchIds must be found using the Riot API.
+            matchIdRequest  = HttpRequest.newBuilder()
+                    .uri(URI.create("https://americas.api.riotgames.com/lol/match/v5/matches/by-puuid/" + account.puuid + "/ids?start=0&count=5"))
+                    .header("X-Riot-Token", System.getenv("RIOT_API_KEY"))
+                    .GET()
+                    .build();
+            matchIdResponse = client.send(matchIdRequest, HttpResponse.BodyHandlers.ofString());
+            String[] matchIdArray;
+            if (matchIdResponse.statusCode() == 200) {
+                matchIdArray = gson.fromJson(matchIdResponse.body(), String[].class);
+            } else {
+                System.out.println("Error code received from Riot API " +
+                        "when attempting to access player match id data: " + matchIdResponse.statusCode());
+                return;
+            }
+            //A for loop is set up to go through each matchId. For each matchId a new request and response is created.
+            //This exchange gives the program the actual match data.
+            int winCount = 0;
+            int lossCount = 0;
+            for(String match : matchIdArray) {
+                HttpRequest matchRequest  = HttpRequest.newBuilder()
+                        .uri(URI.create("https://americas.api.riotgames.com/lol/match/v5/matches/" + match))
+                        .header("X-Riot-Token", System.getenv("RIOT_API_KEY"))
+                        .GET()
+                        .build();
+                HttpResponse<String> matchResponse = client.send(matchRequest,  HttpResponse.BodyHandlers.ofString());
+                //The program now has the data for a single match. It uses a for loop to go through each participant
+                //in that match and find the one that matches the player. It then checks whether that player
+                //won or lost, and counts it
+                if (matchResponse.statusCode() == 200) {
+                    MatchHistory matchHistory = gson.fromJson(matchResponse.body(), MatchHistory.class);
+                    for (Participant participant : matchHistory.info.participants) {
+                        if (participant.puuid.equals(account.puuid)) {
+                            if(participant.win) {
+                                winCount++;
+                            } else {
+                                lossCount++;
+                            }
+                        }
+                    }
+                } else {
+                    System.out.println("Error code received from Riot API " +
+                            "when attempting to access player match data: " + matchResponse.statusCode());
+                    return;
+                }
+            }
+            System.out.println(name + "'s most recent matches ended with " + winCount +
+                    " wins and " + lossCount + " losses.");
         } catch (IOException | InterruptedException e) {
             e.printStackTrace();
         }
