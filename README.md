@@ -12,14 +12,14 @@ The program then finds player champion mastery info, which is how the user can d
 The program then prints out a message to the user about a player's champion mastery info.
 
 Tech stack:
-Programming language Java 27
-Java Library Google Gson: a java library provided by Google that's used to convert Json data into useable variables.
-Java Library HTTP: used to send and receive info from the Riot API.
-Build tool Apache Maven: a build tool used to add Google Gson, as Gson is not part of the standard java library.
-Riot API: the Riot Games API that the program receives all of its information from.
-Data Dragon: a data set within Riot API that the program uses to convert champion ids to readable names
-Version control Git and Github
-No data storage used
+- Programming language Java 27
+- Java Library Google Gson: a java library provided by Google that's used to convert Json data into useable variables.
+- Java Library HTTP: used to send and receive info from the Riot API.
+- Build tool Apache Maven: a build tool used to add Google Gson, as Gson is not part of the standard java library.
+- Riot API: the Riot Games API that the program receives all of its information from.
+- Data Dragon: a data set within Riot API that the program uses to convert champion ids to readable names
+- Version control Git and Github
+- No data storage used
 
 Setup and Usage Instructions:
 Needed components:
