@@ -35,13 +35,13 @@ Java JDK 27, IntelliJ IDEA, a Riot Games account
 5. Run the program. The program will ask you for a valid Riot ID. An important detail is that this program currently only supports Riot IDs from the Americas. An example run is input the ID Doublelift#NA01. The program will then display info about this player.
 The example run might be different from what's in this ReadMe, because this program uses live data, and a professional player like Doublelift will likely have changing stats in the Riot API.
 For the example run of inputting Doublelift#NA01, this will be the dialogue:
-Welcome to LeagueAPI, enter a Riot ID: Doublelift#NA01
-You are looking for Doublelift#NA01
-Doublelift is ranked CHALLENGER I with 2462 LP. Doublelift has 603 wins and 501 losses.
-Doublelift's favorite champion is Jinx, with Mastery Level 98 and 1052069 mastery points.
-Doublelift's most recent matches ended with 4 wins and 1 losses.
-Process finished with exit code 0
-Important note: Any other Riot Ids tested need to be in the Americas region.
+- Welcome to LeagueAPI, enter a Riot ID: Doublelift#NA01
+- You are looking for Doublelift#NA01
+- Doublelift is ranked CHALLENGER I with 2462 LP. Doublelift has 603 wins and 501 losses.
+- Doublelift's favorite champion is Jinx, with Mastery Level 98 and 1052069 mastery points.
+- Doublelift's most recent matches ended with 4 wins and 1 losses.
+- Process finished with exit code 0
+- Important note: Any other Riot Ids tested need to be in the Americas region.
 
 Roadmap:
 - [X] Setup Maven and Gson
